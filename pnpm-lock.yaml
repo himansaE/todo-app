@@ -134,7 +134,14 @@ importers:
         specifier: ^0.4.22
         version: 0.4.23(eslint@9.37.0(jiti@2.6.1))
 
-  packages/types: {}
+  packages/types:
+    devDependencies:
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
 
   packages/typescript-config: {}
 

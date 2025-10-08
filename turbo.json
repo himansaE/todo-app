@@ -10,8 +10,7 @@
   "tasks": {
     "build": {
       "dependsOn": [
-        "^build",
-        "check-types"
+        "^build"
       ],
       "outputs": [
         "dist/**",
