@@ -22,10 +22,12 @@ coverage
 .vercel
 
 # Build Outputs
-.next/
 out/
 build
 dist
+
+# Vite
+.vite
 
 
 # Debug
