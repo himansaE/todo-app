@@ -16,9 +16,8 @@
     "allowSyntheticDefaultImports": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
-    "noEmit": true,
     "composite": true,
-    /* Linting */
+    "emitDeclarationOnly": true,
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
@@ -29,5 +28,5 @@
   "include": [
     "vite.config.ts"
   ],
-  "extends": "@repo/typescript-config/base.json",
+  "extends": "@repo/typescript-config/base.json"
 }
