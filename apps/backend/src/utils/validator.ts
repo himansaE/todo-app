@@ -3,8 +3,7 @@ import { Request, Response, NextFunction } from "express";
 
 export const todoSchema = z.object({
     title: z.string().min(1, "Title is required").max(100, "Title cannot exceed 100 characters"),
-    description: z.string().max(500, "Description cannot exceed 500 characters"),
-    color: z.string().optional(),
+    description: z.string().max(500, "Description cannot exceed 500 characters").optional(),
     completed: z.boolean().optional(),
 });
 

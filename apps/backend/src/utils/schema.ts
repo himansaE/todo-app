@@ -15,10 +15,7 @@ const todoSchema = new mongoose.Schema<Todo>(
       trim: true,
       maxlength: [500, "Description cannot exceed 500 characters"],
     },
-    color: {
-      type: String,
-      trim: true,
-    },
+    // color removed
     completed: {
       type: Boolean,
       default: false,

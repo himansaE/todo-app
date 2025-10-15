@@ -6,10 +6,11 @@ import { sendErrorResponse } from "@utils/response";
 
 const router: Router = Router();
 
-// GET /todos
-router.get("/todos", async (_req, res) => {
+// GET /todos?q=search_query
+router.get("/todos", async (req, res) => {
     try {
-        const todos = await TodoService.getTodos();
+        const query = (req.query.q as string) || "";
+        const todos = query ? await TodoService.searchTodos(query) : await TodoService.getTodos();
         res.status(200).json(todos);
     } catch {
         sendErrorResponse(res, 500, "Failed to fetch todos");

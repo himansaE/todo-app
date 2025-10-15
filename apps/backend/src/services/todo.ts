@@ -15,6 +15,20 @@ const getTodos = async () => {
     return todos;
 };
 
+const searchTodos = async (query: string) => {
+    if (!query.trim()) {
+        return getTodos();
+    }
+
+    const todos = await Todo.find({
+        $or: [
+            { title: { $regex: query, $options: "i" } },
+            { description: { $regex: query, $options: "i" } },
+        ],
+    }).sort({ createdAt: -1 });
+    return todos;
+};
+
 const createTodo = async (data: CreateTodoInput) => {
     const created = await Todo.create(data);
     return created;
@@ -30,4 +44,4 @@ const deleteTodo = async (id: string) => {
     return !!deleted;
 };
 
-export { getTodos, createTodo, updateTodo, deleteTodo };
+export { getTodos, searchTodos, createTodo, updateTodo, deleteTodo };
