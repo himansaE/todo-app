@@ -1,24 +1,33 @@
-import { Todo } from "../utils/schema";
+import { Todo } from "@utils/schema";
+
+// Payload types for creating/updating from the API
+type CreateTodoInput = {
+    title: string;
+    description?: string;
+    color?: string;
+    completed?: boolean;
+};
+
+type UpdateTodoInput = Partial<CreateTodoInput>;
 
 const getTodos = async () => {
     const todos = await Todo.find().sort({ createdAt: -1 });
     return todos;
- 
 };
 
-const createTodo = async (data: Todo) => {
-    const todo = new Todo(data);
-    await todo.save();
-    return todo;
+const createTodo = async (data: CreateTodoInput) => {
+    const created = await Todo.create(data);
+    return created;
 };
 
-const updateTodo = async ( data: Partial<Omit<Todo, "createdAt" >>) => {
-    const todo = await Todo.findByIdAndUpdate(data.id, data, { new: true });
-    return todo;
-}
+const updateTodo = async (id: string, data: UpdateTodoInput) => {
+    const updated = await Todo.findByIdAndUpdate(id, data, { new: true });
+    return updated;
+};
 
 const deleteTodo = async (id: string) => {
-    await Todo.findByIdAndDelete(id);
+    const deleted = await Todo.findByIdAndDelete(id);
+    return !!deleted;
 };
 
-export default { getTodos, createTodo, updateTodo, deleteTodo };
+export { getTodos, createTodo, updateTodo, deleteTodo };
